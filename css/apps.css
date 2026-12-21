@@ -1,0 +1,19 @@
+/* The app list. Everything else comes from site.css, copied from www.withsasquatch.com. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.apps { padding: clamp(3rem, 7vw, 5rem) 0 clamp(4rem, 9vw, 7rem); }
+.app-list { list-style: none; margin: 0; padding: 0; }
+.app { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2rem; align-items: start; max-width: 50rem; }
+.app + .app { margin-top: 3.5rem; padding-top: 3.5rem; border-top: 1px solid #c9d5e6; }
+.app-icon { width: 7rem; height: 7rem; border-radius: 1.55rem; display: block; }
+.app-text { max-width: var(--measure); }
+.app h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; margin: 0.25rem 0 0.35rem; }
+.app h3 a { color: var(--navy); text-decoration: none; }
+.app h3 a:hover { text-decoration: underline; }
+.app-kind { font-family: var(--sans); font-size: 1.1rem; color: var(--sky-deep); margin-bottom: 1rem; }
+.app .links { margin-bottom: 0; }
+
+@media (max-width: 36rem) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .app-icon { width: 5.5rem; height: 5.5rem; border-radius: 1.2rem; }
+}

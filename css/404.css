@@ -1,0 +1,10 @@
+/* The 404 page: a full-window GIF with the caption across the middle. */
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.lost { position: relative; flex: 1; display: grid; place-items: center; overflow: hidden; background: var(--navy); padding: 4rem 0; }
+.lost img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A light neutral shade, plus the caption's shadow, keeps the text readable without tinting the GIF. */
+.lost::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.25); }
+.lost-text { position: relative; z-index: 1; text-align: center; }
+.lost h1 { color: #fff; font-size: clamp(2rem, 6vw, 5rem); line-height: 1.1; text-wrap: balance; text-shadow: 0 2px 4px rgb(0 0 0 / 0.6), 0 0 28px rgb(0 0 0 / 0.55); }
+.lost .actions { justify-content: center; }
+.lost :focus-visible { outline-color: var(--yellow); }

@@ -9,7 +9,7 @@ GitHub Pages serves this repository at https://software.withsasquatch.com. Each 
   with `python3 scripts/build-site.py <this checkout>/makingroceries`.
 - `kistulentz/`: built the same way by `scripts/build-site.py` in the kistulentz repository, from its
   `PRIVACY.md` and `docs/support.md`, with `python3 scripts/build-site.py <this checkout>/kistulentz`.
-- `isdi/`: written by hand from the ISDi part of the www.withsasquatch.com landing page. It uses the
+- `isdi/`: a copy of the www.withsasquatch.com landing page as of December 21, 2026. It uses the
   shared `css/site.css`, `js/site.js` and `fonts/`. The scorecard numbers are in both the page and
   `js/site.js`; update them together from the ISDi release notes.
 

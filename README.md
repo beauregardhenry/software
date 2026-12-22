@@ -7,6 +7,8 @@ GitHub Pages serves this repository at https://software.withsasquatch.com. Each 
   `python3 scripts/build-site.py <this checkout>/samegoat`.
 - `makingroceries/`: built the same way by `scripts/build-site.py` in the makingroceries repository,
   with `python3 scripts/build-site.py <this checkout>/makingroceries`.
+- `kistulentz/`: built the same way by `scripts/build-site.py` in the kistulentz repository, from its
+  `PRIVACY.md` and `docs/support.md`, with `python3 scripts/build-site.py <this checkout>/kistulentz`.
 
 The root page lists the apps. Its look comes from `css/site.css`, `js/site.js` and `fonts/`,
 copied from the www.withsasquatch.com site (beauregardhenry/beauregardhenry.github.io); copy them

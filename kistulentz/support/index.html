@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kistulentz support</title>
+<meta name="description" content="How to get help with Kistulentz, install it, set up or turn off AI, and find your documents.">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#fff;--fg:#14284b;--muted:#52617d;--accent:#b84300;--card:#f2f5fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1730;--fg:#e9eef8;--muted:#aab8d2;--accent:#ff9a57;--card:#15264a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1,h2{font-family:ui-serif,"New York",Georgia,serif}
+h1{font-size:2rem;line-height:1.2;text-wrap:balance;margin:.2rem 0 .4rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2rem 0 .4rem}
+p,li{color:var(--fg);overflow-wrap:break-word}
+ul,ol{padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:var(--accent);overflow-wrap:anywhere}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--card);border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.brand img{width:56px;height:56px}
+.brand a{font-weight:700;text-decoration:none;color:var(--fg);font-size:1.15rem}
+.card{background:var(--card);border-radius:12px;padding:.4rem 1.4rem;margin:1.5rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+</style></head>
+<body><main>
+<div class="brand"><img src="../icon.png" alt=""><a href="../">Kistulentz</a></div>
+<h1>Kistulentz support</h1>
+<p>Need help, found a bug, or have an idea? Email <a href="mailto:kistulentz@withsasquatch.com">kistulentz@withsasquatch.com</a>.</p>
+<p>It helps to include:</p>
+<ul><li>your Kistulentz version and macOS version, and whether your Mac has Apple silicon or Intel</li><li>what you did, what you expected, and what happened</li><li>the exact error message, if there was one</li></ul>
+<p>Please don&#x27;t send API keys, unpublished manuscripts, or other private material. <strong>Kistulentz → Kistulentz System Check…</strong> can export a report on your setup that leaves out your writing, file names, and keys.</p>
+<h2>What you need</h2>
+<p>A Mac with Apple silicon or Intel, running macOS Sequoia 15 or later.</p>
+<h2>Download and install</h2>
+<ol><li>Open the <a href="https://github.com/beauregardhenry/kistulentz/releases/latest">latest release on GitHub</a> and download the file ending in <code>.dmg</code>.</li><li>Open it and drag Kistulentz into the Applications folder.</li><li>Open Kistulentz from Applications.</li></ol>
+<p>Kistulentz isn&#x27;t notarized by Apple yet, so macOS may block it the first time. If that happens:</p>
+<ol><li>Dismiss the warning.</li><li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll to Security.</li><li>Click <strong>Open Anyway</strong> beside Kistulentz, then enter your Mac password and confirm.</li></ol>
+<p>After that, Kistulentz opens normally. You don&#x27;t need to turn off Gatekeeper or use Terminal.</p>
+<p>Kistulentz doesn&#x27;t update itself. To update, quit Kistulentz, download the latest release, and replace the copy in Applications. macOS may ask you to approve the new version the same way.</p>
+<h2>Turn AI features on</h2>
+<p>AI is optional. Readability guidance, spelling and grammar, <strong>Polish</strong>, and project reports all work without it.</p>
+<ul><li><strong>OpenAI or Anthropic:</strong> open <strong>Kistulentz → Settings…</strong>, paste your own API key, and click <strong>Save key</strong>. Your provider may charge you for what you use.</li><li><strong>Ollama, on your own Mac:</strong> install and open Ollama, then open <strong>Kistulentz → Settings…</strong> to see the models it finds. Choose one and click <strong>Use Ollama for Polish and Rewrite</strong>. Despite that button&#x27;s name, Polish never uses AI.</li></ul>
+<p>To switch providers, use the menu in the editor toolbar that shows the current provider&#x27;s name. Then select a passage and choose <strong>Rewrite</strong>, or choose <strong>Deepen w/ AI</strong> where it appears. You&#x27;ll see what will be sent, and nothing goes until you confirm.</p>
+<h2>Turn AI features off</h2>
+<p>There&#x27;s no single off switch, because AI only runs when you ask for it and confirm. To make sure a provider can&#x27;t be used, open <strong>Kistulentz → Settings…</strong> and click <strong>Remove key</strong> under OpenAI and Anthropic. If you use Ollama, also choose OpenAI or Anthropic in the toolbar menu. With no key saved, Kistulentz asks for one instead of sending anything.</p>
+<h2>Where API keys are stored</h2>
+<p>Your keys are in the macOS Keychain on your Mac. They aren&#x27;t saved in your documents or projects, and each key is sent only to its own provider.</p>
+<h2>Where your documents are saved</h2>
+<ul><li><strong>Documents</strong> are ordinary Markdown or text files, saved wherever you choose.</li><li><strong>Projects</strong> are normal folders of Markdown files, in the location you choose. Chapter order, planning notes, and snapshots are in a hidden <code>.kistulentz</code> folder inside the project, and recovery backups are in <code>.kistulentz-backups</code>. Keep both when you move or back up a project.</li><li><strong>The Reference Library and Research Library</strong> are in folders you choose.</li></ul>
+<p>Kistulentz doesn&#x27;t back up or sync your work, so include these folders in your usual backup.</p>
+<p>If Kistulentz closes unexpectedly, open it again and choose <strong>Help → Draft Recovery…</strong> to compare any unsaved work with the saved file.</p>
+<h2>Privacy</h2>
+<p>The <a href="https://software.withsasquatch.com/kistulentz/privacy/">privacy policy</a> explains what stays on your Mac and what the optional AI features send.</p>
+<footer>Kistulentz, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></footer>
+</main></body></html>

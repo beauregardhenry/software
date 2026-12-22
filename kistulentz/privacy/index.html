@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kistulentz privacy policy</title>
+<meta name="description" content="What Kistulentz keeps on your Mac, when it uses the network, and what the optional AI features send.">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#fff;--fg:#14284b;--muted:#52617d;--accent:#b84300;--card:#f2f5fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1730;--fg:#e9eef8;--muted:#aab8d2;--accent:#ff9a57;--card:#15264a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1,h2{font-family:ui-serif,"New York",Georgia,serif}
+h1{font-size:2rem;line-height:1.2;text-wrap:balance;margin:.2rem 0 .4rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2rem 0 .4rem}
+p,li{color:var(--fg);overflow-wrap:break-word}
+ul,ol{padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:var(--accent);overflow-wrap:anywhere}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--card);border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.brand img{width:56px;height:56px}
+.brand a{font-weight:700;text-decoration:none;color:var(--fg);font-size:1.15rem}
+.card{background:var(--card);border-radius:12px;padding:.4rem 1.4rem;margin:1.5rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+</style></head>
+<body><main>
+<div class="brand"><img src="../icon.png" alt=""><a href="../">Kistulentz</a></div>
+<h1>Kistulentz Privacy</h1>
+<p>Last updated December 21, 2026.</p>
+<p>Kistulentz is local-first. It has no user accounts, advertising, analytics, telemetry, or third-party crash reporting. The developer never receives your writing unless you send it yourself.</p>
+<h2>Data kept on the Mac</h2>
+<p>Markdown documents, projects, project recovery snapshots, EPUB reference analysis, research-library indexes, attachments copied into a library, OCR results, revision history, and publication exports are stored in locations chosen by the author or inside the relevant project. Kistulentz does not sync them. If an author chooses a folder that iCloud Drive or another service syncs, that service handles the copies.</p>
+<p>Kistulentz also keeps some data of its own on the Mac:</p>
+<ul><li><strong>Draft recovery copies.</strong> While a document has unsaved changes, a copy of its text is kept in Kistulentz&#x27;s Application Support folder in case the app stops unexpectedly. The copy is removed after the work is saved, or when the author resolves or discards it.</li><li><strong>Declined suggestions.</strong> So that a declined suggestion stays hidden, Kistulentz stores the short passage it applied to, with a few words on either side, in local macOS preferences.</li><li><strong>Writing history.</strong> Your Writing Growth keeps daily and monthly counts of words, findings, and accepted or declined suggestions in local macOS preferences. It does not store the writing itself.</li><li><strong>Settings and add-ons.</strong> App settings are stored in local macOS preferences. Added fonts and the optional English structural-analysis pack are stored in the Application Support folder. The pack&#x27;s cached EPUB structure profiles remain in the author-chosen Reference Library.</li><li><strong>API keys.</strong> OpenAI and Anthropic API keys are stored in the macOS Keychain. Kistulentz does not place them in projects, exported books, or reference libraries.</li></ul>
+<h2>Optional AI features</h2>
+<p>Kistulentz works without AI, and never sends writing to an AI provider on its own. The AI features are <strong>Rewrite</strong>, <strong>Deepen w/ AI</strong>, and AI craft examples from the Reference Library. Each one uses the provider the author has selected: OpenAI or Anthropic with the author&#x27;s own API key, or Ollama running on the Mac.</p>
+<p>Every AI request opens a preview first. It shows the provider, model, and destination, along with the exact instructions and text that will be sent. Depending on the feature, that text can be a selected passage, a chapter, or a whole manuscript, plus the project style guide and excerpts from reference books. The author can edit or redact the text, and can leave out an optional style guide or reference material. Nothing is sent until the author confirms.</p>
+<ul><li><strong>OpenAI and Anthropic</strong> receive the material confirmed in the preview, directly from the Mac. The API key is sent only to its own provider, to authenticate the request. The provider handles the material under its own terms and privacy policy.</li><li><strong>Ollama</strong> receives the material at <code>localhost:11434</code> on the same Mac. If an author has set up Ollama to use one of its cloud models, Ollama itself may send the request on. Choose a model downloaded to the Mac to keep it local.</li></ul>
+<p><strong>Polish</strong>, readability guidance, De-stink reviews, and automatic manuscript reports run on the Mac without an AI provider.</p>
+<h2>Other network requests</h2>
+<p>Kistulentz also uses the network in these cases:</p>
+<ul><li><strong>Test Connection</strong> in Settings sends the saved API key and selected model name to that provider. It sends no writing.</li><li>Kistulentz Settings and System Check look for Ollama on the same Mac. Confirming a recommended-model download asks Ollama to download that model.</li><li>A DOI lookup sends the entered DOI to Crossref.</li><li>An ISBN lookup sends the entered ISBN to Open Library.</li><li>Confirming the English pack download gets an architecture-specific runtime and Benepar model from a Kistulentz GitHub release. It uploads no writing.</li><li>Adding a saved web page or web archive to the Research Library reads its text using macOS. While doing so, macOS may load images or styles that the page links to from their original websites. The same can happen with a damaged EPUB chapter that links to online images. No writing is sent.</li></ul>
+<p>As with any internet connection, a service that is contacted can see the Mac&#x27;s IP address.</p>
+<p>Benepar parsing, local OCR, project migration and recovery, local revision scans, and publication exports do not contact an AI provider. The installed English pack runs offline and receives text only through a local child process. Importing an HTML document as Markdown does not download its remote images. Kistulentz does not automatically upload complete EPUB files, complete projects, or complete reference libraries.</p>
+<p>Publication submission folders include a shareable Markdown report, PDF report, package manifest, and checksum list. These diagnostics intentionally omit manuscript prose and excerpts. External-validator output is summarized rather than copied into the shareable report because another tool could echo publication content.</p>
+<h2>Control and deletion</h2>
+<p>Authors control their Markdown, project, library, backup, and export files through Finder. Deleting those files removes that local data. API keys, added fonts, and the English language pack can be removed in Kistulentz Settings.</p>
+<p>Uninstalling the app does not delete author-created documents or libraries. It also leaves the app&#x27;s own preferences, Keychain items, and Application Support folder (<code>~/Library/Application Support/Kistulentz</code>). Remove any API keys in Settings before deleting the app. Before deleting the Application Support folder, check that no unsaved work is waiting in <strong>Help → Draft Recovery…</strong>.</p>
+<h2>Contact</h2>
+<p>Email privacy questions to <a href="mailto:kistulentz@withsasquatch.com">kistulentz@withsasquatch.com</a>. Please don&#x27;t send private writing, reference books, or API keys.</p>
+<footer>Kistulentz, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></footer>
+</main></body></html>

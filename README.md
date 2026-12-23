@@ -18,3 +18,7 @@ GitHub Pages serves this repository at https://software.withsasquatch.com. Each 
 The root page lists the apps. Its look comes from `css/site.css`, `js/site.js` and `fonts/`,
 copied from the www.withsasquatch.com site (beauregardhenry/beauregardhenry.github.io); copy them
 again after changing them there. `css/apps.css` holds the styles for the app list.
+
+Merging to `main` publishes the site, so `.github/check_site.py` runs on every pull request: links and
+images, the pages each app must have, and basic HTML. Run it here with `python3 .github/check_site.py`.
+When you add an app, add its folder to `APPS` in that file.

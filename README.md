@@ -11,6 +11,8 @@ GitHub Pages serves this repository at https://software.withsasquatch.com. Each 
   `PRIVACY.md` and `docs/support.md`, with `python3 scripts/build-site.py <this checkout>/kistulentz`.
 - `lanternriver/`: built the same way by `scripts/build-site.py` in the lantern-river repository, with
   `python3 scripts/build-site.py <this checkout>/lanternriver`.
+- `starfishcove/`: built the same way by `scripts/build-site.py` in the slack-tide repository (the game's first name), with
+  `python3 scripts/build-site.py <this checkout>/starfishcove`.
 - `isdi/`: a copy of the www.withsasquatch.com landing page as of December 21, 2026. It uses the
   shared `css/site.css`, `js/site.js` and `fonts/`. The scorecard numbers are in both the page and
   `js/site.js`; update them together from the ISDi release notes.

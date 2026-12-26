@@ -16,7 +16,7 @@ from urllib.parse import unquote, urlsplit
 
 HOST = "software.withsasquatch.com"
 # App Store listings point at these. Add each new app here.
-APPS = ["samegoat", "makingroceries", "kistulentz", "lanternriver"]
+APPS = ["samegoat", "makingroceries", "kistulentz", "lanternriver", "starfishcove"]
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 URLS = {"href", "src", "poster"}
 

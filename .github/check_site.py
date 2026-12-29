@@ -16,7 +16,9 @@ from urllib.parse import unquote, urlsplit
 
 HOST = "software.withsasquatch.com"
 # App Store listings point at these. Add each new app here.
-APPS = ["samegoat", "makingroceries", "kistulentz", "lanternriver", "starfishcove"]
+APPS = ["samegoat", "makingroceries", "kistulentz", "lanternriver", "turningtides"]
+# Off the front page, but an app still links to them: Starfish Cove 1.0.0, now called Turning Tides.
+KEPT = ["starfishcove"]
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 URLS = {"href", "src", "poster"}
 
@@ -107,7 +109,7 @@ def main():
                 if not m[1].startswith("#"):
                     follow(f, css.count("\n", 0, m.start()) + 1, m[1])
 
-    needed = ["index.html", "404.html"] + [f"{a}/{p}index.html" for a in APPS for p in ("", "privacy/", "support/")]
+    needed = ["index.html", "404.html"] + [f"{a}/{p}index.html" for a in APPS + KEPT for p in ("", "privacy/", "support/")]
     problems += [f"{f} is missing" for f in needed if f not in files]
     front = {url for _, url in pages["index.html"].links} if "index.html" in pages else set()
     problems += [f"index.html: no link to {a}/{p}" for a in APPS for p in ("", "privacy/", "support/") if f"{a}/{p}" not in front]

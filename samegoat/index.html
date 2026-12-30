@@ -1,39 +1,176 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Same Goat: Family Chores</title>
-<meta name="description" content="Same Goat is a private chore chart for families. Kids earn points, parents confirm, and everyone pitches in.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Same Goat: a family chore chart for iPhone, iPad and Mac</title>
+<meta name="description" content="Kids check off chores and earn points, you confirm with one tap, and points turn into rewards they choose. Private, ad-free and shared through your family's iCloud. Your first month is free.">
+<meta name="apple-itunes-app" content="app-id=6831457082">
+<meta name="theme-color" content="#2c8ca0">
+<link rel="canonical" href="https://software.withsasquatch.com/samegoat/">
 <link rel="icon" href="icon.png">
-<style>
-:root{--bg:#fff;--fg:#17313a;--muted:#4f6a73;--accent:#1f7d90;--card:#f1f7f9}
-@media (prefers-color-scheme:dark){:root{--bg:#10262d;--fg:#e8f3f6;--muted:#a9c3cb;--accent:#5cc4d3;--card:#173640}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .4rem}
-h2{font-size:1.25rem;margin:2rem 0 .4rem}
-p,li{color:var(--fg)}
-a{color:var(--accent)}
-.muted{color:var(--muted)}
-.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
-.brand img{width:56px;height:56px;border-radius:13px}
-.brand a{font-weight:700;text-decoration:none;color:var(--fg);font-size:1.15rem}
-.card{background:var(--card);border-radius:16px;padding:1.25rem 1.4rem;margin:1.5rem 0}
-footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
-</style></head>
-<body><main>
-<div class="brand"><img src="icon.png" alt=""><a href="">Same Goat</a></div>
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.withsasquatch.com/samegoat/">
+<meta property="og:title" content="Same Goat: chores without the nagging">
+<meta property="og:description" content="A shared chore chart for the whole family, on iPhone, iPad and Mac. Try it right on the page.">
+<meta property="og:image" content="https://software.withsasquatch.com/samegoat/img/share.jpg">
+<meta property="og:image:alt" content="The Same Goat icon, a goat in a red boat, beside the words Same Goat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Same Goat: Family Chores","applicationCategory":"LifestyleApplication","operatingSystem":"iOS 17, iPadOS 17, macOS 14","url":"https://software.withsasquatch.com/samegoat/","image":"https://software.withsasquatch.com/samegoat/img/share.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://apps.apple.com/app/id6831457082"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#more">Skip the demo</a>
 
-<h1>We're all in the same goat.</h1>
-<p class="muted">Same Goat is a chore chart for families. Kids finish chores and earn points, parents confirm,
-and everyone pitches in. It works on iPhone, iPad and Mac.</p>
-<div class="card">
-<p><strong>Private by design.</strong> Your family's chores, points, photos and moods live in your own iCloud account.
-There are no ads, no tracking, no AI services and no accounts to create.</p>
-<p><a href="privacy/">Read the privacy policy</a></p>
-</div>
-<p>Questions or ideas? <a href="support/">Get support</a> or email
-<a href="mailto:samegoat@withsasquatch.com">samegoat@withsasquatch.com</a>.</p>
+<header class="hero">
+  <nav class="top">
+    <a class="name" href="./"><img src="icon.png" width="40" height="40" alt="">Same Goat</a>
+    <a href="#price">Price</a>
+    <a href="support/">Support</a>
+  </nav>
 
-<footer>We're all in the same goat.</footer>
-</main></body></html>
+  <div class="hero-in">
+    <div class="pitch">
+      <h1>Chores without the nagging.</h1>
+      <p>Same Goat is a chore chart the whole family shares. Kids check off chores and earn points, you confirm with one tap, and the points turn into rewards they chose.</p>
+      <a class="buy" href="https://apps.apple.com/app/apple-store/id6831457082?pt=129715574&amp;ct=site-hero&amp;mt=8"><svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.4c-1.8 3.2-.5 7.9 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.4ZM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>Download free on the App Store</a>
+      <p class="fine">Your first month is free, then $19.99 a year covers your whole household.<br>For iPhone, iPad and Mac. No ads. No data trackers.</p>
+    </div>
+
+    <div class="demo" id="demo" aria-label="Try Same Goat: two family phones">
+      <p class="hint" id="hint" role="status">Try it: tap one of Ava’s chores.</p>
+      <div class="phones">
+        <section class="phone" aria-labelledby="ava-label">
+          <p class="device" id="ava-label">Ava’s iPhone</p>
+          <div class="screen">
+            <div class="kid-card">
+              <div class="hello"><img src="img/goat-cheer.svg" width="56" height="57" alt=""><div><b>Hi, Ava!</b><span id="togo">10 more points for Movie night.</span></div></div>
+              <div class="track" aria-hidden="true"><div class="fill" id="fill"></div><img class="sailor" id="sailor" src="img/goat-cheer.svg" alt=""><span class="prize">🎬</span></div>
+              <p class="score"><b id="points">10</b> of 20 points</p>
+            </div>
+            <ul class="chores" id="chores"></ul>
+          </div>
+        </section>
+        <section class="phone" aria-labelledby="mama-label">
+          <p class="device" id="mama-label">Mama’s iPhone</p>
+          <div class="screen">
+            <h3 class="screen-title">Review</h3>
+            <ul class="review" id="review"></ul>
+            <div class="empty" id="empty"><img src="img/goat-sleep.svg" width="96" height="97" alt=""><p>Nothing to confirm yet. When Ava marks a chore done, it shows up here.</p></div>
+          </div>
+        </section>
+      </div>
+      <div class="won" id="won" role="dialog" aria-labelledby="won-title" hidden>
+        <img src="img/goat-party.svg" width="150" height="152" alt="">
+        <h2 id="won-title" tabindex="-1">Movie night, earned.</h2>
+        <p>That’s the whole idea. Kids do the chores, you confirm them, and the points become something they were saving for.</p>
+        <a class="buy" href="https://apps.apple.com/app/apple-store/id6831457082?pt=129715574&amp;ct=site-demo&amp;mt=8">Get Same Goat free</a>
+        <button class="again" id="again" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <svg class="sea" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120-34 240-34 360 0s240 34 360 0 240-34 360 0 240 34 360 0v56H0Z"/></svg>
+  <img class="boat" src="img/goat-cheer.svg" width="120" height="121" alt="">
+</header>
+
+<main id="more">
+  <section class="row">
+    <div class="words">
+      <h2>Kids see what’s left, and what it’s worth.</h2>
+      <p>Every chore shows its points. Kids star a reward to save for and watch the goat sail toward it. Streaks, badges and a little celebration make finishing feel good.</p>
+      <ul class="ticks">
+        <li>Morning and bedtime routines with checklists and timers</li>
+        <li>Big picture tiles for kids who can’t read yet</li>
+        <li>Rewards you choose together, or real pocket money in allowance mode</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="img/kid-chores.webp" width="600" height="1304" loading="lazy" alt="Ava’s chores, with her points and the goat sailing toward Movie night">
+      <img src="img/kid-rewards.webp" width="600" height="1304" loading="lazy" alt="Ava’s rewards: ice cream trip, extra screen time and movie night pick">
+    </div>
+  </section>
+
+  <section class="row flip">
+    <div class="words">
+      <h2>Points count once you say so.</h2>
+      <p>Approve a chore or send it back straight from the notification, or clear the whole list in Review. Kids can add a note or a photo, so you don’t have to go and look.</p>
+      <ul class="ticks">
+        <li>Chores that repeat, take turns, or are up for grabs</li>
+        <li>Ready-made chore ideas for ages 3 to 10 and up</li>
+        <li>Projects like “Guests are coming”, shared out fairly</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="img/parent-review.webp" width="600" height="1304" loading="lazy" alt="Mama’s Review screen with two chores and a reward request to confirm">
+      <img src="img/parent-chores.webp" width="600" height="1304" loading="lazy" alt="The parent’s list of the family’s chores">
+    </div>
+  </section>
+
+  <section class="devices">
+    <h2>One family, every screen in the house.</h2>
+    <p class="lead">Everyone uses their own iPhone, iPad or Mac, kept in step through your family’s iCloud. Or share one iPad and pick a profile. The family board fits the kitchen tablet.</p>
+    <div class="desk">
+      <img class="mac" src="img/mac-board.webp" width="1600" height="1000" loading="lazy" alt="The family board on a Mac, with every member’s chores for the day">
+      <img class="ipad" src="img/ipad-board.webp" width="900" height="1200" loading="lazy" alt="The family board on an iPad">
+    </div>
+  </section>
+
+  <section class="private">
+    <img src="img/goat-sleep.svg" width="120" height="121" alt="">
+    <h2>No ads. No data trackers.</h2>
+    <p>Your family’s chores, points, photos and moods live in your own iCloud account, shared only with the people you invite. There are no accounts to make and no AI services, and we can’t see any of it.</p>
+    <p><a href="privacy/">Read the privacy policy</a></p>
+  </section>
+
+  <section class="price" id="price">
+    <h2>One subscription for everyone at home.</h2>
+    <div class="plan">
+      <p class="free">First month free</p>
+      <p class="cost">then <b>$19.99</b> a year</p>
+      <p class="per">About $1.67 a month, for every parent, every kid and every device.</p>
+      <ul class="ticks">
+        <li>Everything in the app, with nothing else to buy</li>
+        <li>One parent subscribes and the whole household is covered</li>
+        <li>Cancel any time in your Apple Account settings</li>
+      </ul>
+      <a class="buy" href="https://apps.apple.com/app/apple-store/id6831457082?pt=129715574&amp;ct=site-price&amp;mt=8">Start your free month</a>
+      <p class="fine">Renews each year until you cancel, at least a day before it renews. If it ends, nothing is deleted.</p>
+    </div>
+  </section>
+
+  <section class="answers">
+    <h2>Before you download</h2>
+    <dl>
+      <div><dt>Does every kid need their own iPhone?</dt><dd>No. Kids can use their own iPhone, iPad or Mac, or share one device and tap their picture to start.</dd></div>
+      <div><dt>What ages is it for?</dt><dd>The ready-made chores cover ages 3 to 10 and up. Little ones get big picture tiles, and older kids can choose from a menu of chores.</dd></div>
+      <div><dt>Do points have to be prizes?</dt><dd>No. Make rewards you choose together, like a movie pick or an ice cream trip, or turn on allowance mode and count real pocket money.</dd></div>
+      <div><dt>Can my kids buy anything?</dt><dd>No. The only purchase is the yearly subscription, and only a parent can start it. There are no ads.</dd></div>
+      <div><dt>What happens after the free month?</dt><dd>It becomes $19.99 a year unless you cancel first. To cancel, open Settings on your iPhone or iPad, tap your name, then Subscriptions. If the subscription ends, your family’s chores and points stay where they are.</dd></div>
+      <div><dt>Do we need Family Sharing?</dt><dd>No. One parent subscribes, and everyone you invite into your household is covered through Same Goat’s own iCloud sharing.</dd></div>
+      <div><dt>What do you learn about us?</dt><dd>Nothing. Your family’s data stays in your iCloud, and the app has no tracking. The <a href="privacy/">privacy policy</a> says exactly what’s stored.</dd></div>
+      <div><dt>Is it in Spanish?</dt><dd>Yes. Same Goat is in English and Spanish, and follows your device’s language.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="last">
+  <img src="img/goat-party.svg" width="150" height="152" alt="">
+  <h2>We’re all in the same goat.</h2>
+  <p class="lead">Free to download, and your first month is on us.</p>
+  <div class="close">
+    <a class="buy" href="https://apps.apple.com/app/apple-store/id6831457082?pt=129715574&amp;ct=site-end&amp;mt=8">Download Same Goat</a>
+    <div class="scan"><img src="img/qr.svg" width="116" height="116" alt="QR code for Same Goat in the App Store"><span>On a computer? Point your iPhone’s camera here to open Same Goat in the App Store.</span></div>
+  </div>
+</section>
+
+<footer><span>Same Goat, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></span><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:samegoat@withsasquatch.com">samegoat@withsasquatch.com</a></footer>
+
+<div class="bar" id="bar"><a class="buy" href="https://apps.apple.com/app/apple-store/id6831457082?pt=129715574&amp;ct=site-bar&amp;mt=8">Get Same Goat free</a></div>
+
+<script src="demo.js"></script>
+</body>
+</html>

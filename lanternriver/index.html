@@ -1,39 +1,191 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lantern River</title>
-<meta name="description" content="Lantern River is a calm puzzle game for iPhone and iPad. Send every paper lantern home to the dock of its own color.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lantern River, a calm puzzle game for iPhone and iPad</title>
+<meta name="description" content="Send every paper lantern home to the dock of its own color. 250 rivers and a new one every day. $4.99 once, with no ads and no timers. Play the first river on this page.">
+<meta name="apple-itunes-app" content="app-id=6850862435">
+<meta name="theme-color" content="#0b2a20">
+<link rel="canonical" href="https://software.withsasquatch.com/lanternriver/">
 <link rel="icon" href="icon.png">
-<style>
-:root{--bg:#fff;--fg:#16283f;--muted:#4f6179;--accent:#1a5fa6;--card:#edf4fb}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1b2e;--fg:#eaf1f9;--muted:#a9bbd0;--accent:#7cbcf5;--card:#172a43}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .4rem}
-h2{font-size:1.25rem;margin:2rem 0 .4rem}
-p,li{color:var(--fg)}
-a{color:var(--accent);overflow-wrap:anywhere}
-.muted{color:var(--muted)}
-.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
-.brand img{width:56px;height:56px;border-radius:13px}
-.brand a{font-weight:700;text-decoration:none;color:var(--fg);font-size:1.15rem}
-.card{background:var(--card);border-radius:16px;padding:1.25rem 1.4rem;margin:1.5rem 0}
-footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
-</style></head>
-<body><main>
-<div class="brand"><img src="icon.png" alt=""><a href="./">Lantern River</a></div>
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.withsasquatch.com/lanternriver/">
+<meta property="og:title" content="Lantern River: send every lantern home">
+<meta property="og:description" content="A calm puzzle game for iPhone and iPad. Play the first river right on the page.">
+<meta property="og:image" content="https://software.withsasquatch.com/lanternriver/img/share.jpg">
+<meta property="og:image:alt" content="Glowing paper lanterns floating down a river at night">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/canopy.webp">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Lantern River","applicationCategory":"GameApplication","genre":"Puzzle","operatingSystem":"iOS 15, iPadOS 15","playMode":"SinglePlayer","url":"https://software.withsasquatch.com/lanternriver/","image":"https://software.withsasquatch.com/lanternriver/img/share.jpg","offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD","url":"https://apps.apple.com/app/id6850862435"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#more">Skip the playable river</a>
 
-<h1>Send every lantern home.</h1>
-<p class="muted">Lantern River is a calm puzzle game for iPhone and iPad. Paper lanterns drift downstream, stones steer them,
-and each one has a dock of its own color. 250 levels, a new river every day, no timer, and as many undos as you like.</p>
-<div class="card">
-<p><strong>Private by design.</strong> Your progress stays on your devices and in your own iCloud.
-There are no ads, no tracking and no accounts to create.</p>
-<p><a href="privacy/">Read the privacy policy</a></p>
-</div>
-<p>Questions or ideas? <a href="support/">Get support</a> or email
-<a href="mailto:lanternriver@withsasquatch.com">lanternriver@withsasquatch.com</a>.</p>
+<header class="hero" id="hero">
+  <canvas id="bank"></canvas><canvas id="water"></canvas><canvas id="leaves"></canvas>
+  <div class="shade"></div>
+  <canvas id="things"></canvas>
 
-<footer>Lantern River, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></footer>
-</main></body></html>
+  <div class="top"><img src="img/logo.webp" width="768" height="360" alt="Lantern River"><a href="support/">Support</a></div>
+
+  <div class="pitch" data-clear>
+    <h1>Send every lantern home.</h1>
+    <p>A calm puzzle game for iPhone and iPad. Each stone flips once a lantern has passed, so the order you choose is the puzzle.</p>
+    <a class="buy" data-buy href="https://apps.apple.com/app/id6850862435">Get it on the App Store</a>
+    <p class="price">$4.99, once. No ads, no timers, nothing else to buy.</p>
+  </div>
+
+  <div class="board" id="board" role="group" aria-label="A river you can play">
+    <div class="sign"><span><span id="title"></span><small id="tier"></small></span><span class="turns" id="turns" role="img" aria-label=""></span></div>
+    <p class="hint" id="hint" role="status"></p>
+    <div class="controls">
+      <button class="plate" id="undo" type="button" disabled>Undo</button>
+      <button class="plate" id="sound" type="button" aria-pressed="false">Bells off</button>
+      <button class="plate" id="restart" type="button">Restart</button>
+    </div>
+    <div class="done" id="done" role="dialog" aria-labelledby="praise" hidden>
+      <h2 id="praise">Well done!</h2>
+      <p id="next-words"></p>
+      <a class="buy" id="done-buy" href="https://apps.apple.com/app/id6850862435">Get all 250 for $4.99</a>
+      <button class="plate" id="again" type="button">Try a harder river</button>
+    </div>
+  </div>
+  <div id="taps"></div>
+  <p class="bubble" id="bubble" role="status" hidden></p>
+</header>
+
+<main class="water" id="more">
+  <section>
+    <h2>Then the river changes the rules.</h2>
+    <p class="lead">250 rivers, from easy to very hard, and every one can be finished. Six times along the way something new turns up, and you learn it by playing.</p>
+    <ul class="rules">
+      <li><div class="art"><img src="img/mossy.webp" width="228" height="228" alt="" loading="lazy"></div><h3>Mossy stones</h3><p>Lanterns never flip these. Only you can.</p></li>
+      <li><div class="art"><svg viewBox="0 0 190 112" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M46 62Q95 116 144 62" stroke="#55101c" stroke-width="10"/><path d="M46 62Q95 116 144 62" stroke="#e0243c" stroke-width="6"/></g><image href="img/stone.webp" x="4" y="14" width="84" height="84"/><image href="img/stone.webp" x="102" y="14" width="84" height="84"/><g transform="rotate(41 46 56)"><image href="img/arrow.webp" x="4" y="14" width="84" height="84"/></g><g transform="rotate(-41 144 56)"><image href="img/arrow.webp" x="102" y="14" width="84" height="84"/></g></svg></div><h3>Tied stones</h3><p>Turn one, and the other turns with it.</p></li>
+      <li><div class="art"><img src="img/bridge.webp" width="300" height="168" alt="" loading="lazy"></div><h3>Dye bridges</h3><p>A lantern goes under gold and comes out purple.</p></li>
+      <li><div class="art"><svg viewBox="0 0 100 112" aria-hidden="true"><image href="img/blue.webp" x="7" y="8" width="86" height="96"/><image href="img/ice.webp" x="1" y="0" width="98" height="112" opacity=".86"/></svg></div><h3>Ice</h3><p>Those lanterns wait until you’ve filled a dock.</p></li>
+      <li><div class="art"><img src="img/heavy.webp" width="228" height="228" alt="" loading="lazy"></div><h3>Heavy stones</h3><p>It takes two lanterns to flip one.</p></li>
+      <li><div class="art"><svg viewBox="0 0 170 112" aria-hidden="true"><image href="img/red.webp" x="0" y="8" width="86" height="96"/><image href="img/blue.webp" x="82" y="8" width="86" height="96"/><g fill="none" stroke-linecap="round"><path d="M62 74Q84 104 106 74" stroke="#55101c" stroke-width="8"/><path d="M62 74Q84 104 106 74" stroke="#e0243c" stroke-width="4.5"/></g></svg></div><h3>Tied lanterns</h3><p>Let one go and its partner follows.</p></li>
+    </ul>
+  </section>
+
+  <section class="daily">
+    <div>
+      <h2>A new river every day.</h2>
+      <p class="lead">Everyone gets the same one, gentlest on Monday and harder toward the weekend. Skip a day and nothing breaks. There’s no streak to lose, and the calendar keeps every river for you.</p>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="img/daily.webp" width="640" height="1390" loading="lazy" alt="The Home screen, with today’s lantern lit"></div>
+      <div class="phone"><img src="img/calendar.webp" width="640" height="1390" loading="lazy" alt="The calendar, with a lantern for every day"></div>
+    </div>
+  </section>
+
+  <section class="answers">
+    <h2>Before you buy</h2>
+    <dl>
+      <div><dt>Is $4.99 really all of it?</dt><dd>Yes. You pay once and the whole game is yours. There are no ads, no in-app purchases, no subscription and no account to create.</dd></div>
+      <div><dt>What if I get stuck?</dt><dd>Undo as often as you like. The button glows when a river can’t be finished from where you are, and Show me points at the next good move. Every river is open from the start, so you can also just try another.</dd></div>
+      <div><dt>Will it rush me?</dt><dd>Never. There are no timers, no lives and no countdowns. Close it halfway through a river, and the river is there when you come back.</dd></div>
+      <div><dt>What does it run on?</dt><dd>Any iPhone or iPad with iOS 15 or later. Your progress follows you between them through your own iCloud.</dd></div>
+      <div><dt>Does it need the internet?</dt><dd>No. It plays just as well on a plane.</dd></div>
+      <div><dt>What do you learn about me?</dt><dd>Nothing. The game collects no data and has no tracking. The <a href="privacy/">privacy policy</a> is short.</dd></div>
+      <div><dt>I don’t see colors well. Can I play?</dt><dd>Yes. Every color of lantern has its own shape.</dd></div>
+      <div><dt>What if it isn’t for me?</dt><dd>Apple handles refunds for App Store purchases. You can ask for one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<section class="night">
+  <h2>The river is waiting.</h2>
+  <p class="lead" id="tally">250 rivers, and a new one tomorrow.</p>
+  <div class="close">
+    <a class="buy" data-buy href="https://apps.apple.com/app/id6850862435">Get Lantern River for $4.99</a>
+    <div class="scan"><img src="img/qr.svg" width="116" height="116" alt="QR code for Lantern River in the App Store"><span>On a computer? Point your iPhone’s camera here to open it in the App Store.</span></div>
+  </div>
+</section>
+
+<footer><span>Lantern River, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></span><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:lanternriver@withsasquatch.com">lanternriver@withsasquatch.com</a></footer>
+
+<div class="bar" id="bar"><a class="buy" href="https://apps.apple.com/app/id6850862435">Get the game for $4.99</a></div>
+
+<script type="application/json" id="levels">[{"number":1,"title":"First river","tier":"Easy","kind":"fan","rows":1,"width":2,"entries":[0,1],"docks":[0,1,2],"queues":[[0,1,1,0,0],[2,1,2,2]],"stones":[0,0],"turns":5,"send_cost":1,"guide":[{"does":"dock","move":0,"say":"Tap this lantern to set it afloat.\nIt goes the way the stone points."},{"does":"dock","move":0,"say":"The stone flipped, so the next one\ngoes the other way. Tap it."},{"does":"turn","move":100,"say":"The next one is red, but the stone\npoints to gold. Tap the stone to turn it."},{"does":"dock","move":0,"say":"That used one of your turns.\nNow it points to red. Let the lantern go."},{"does":"eddy","move":1,"say":"Green would miss its dock this time.\nLet it go anyway, and watch."},{"does":"dock","move":200,"say":"The eddy holds up to three lanterns.\nTap it to send it back. That uses a turn."},{"does":"dock","move":1,"say":"Three of a color fill a dock.\nHere is the last red one. Tap it."},{"does":"","move":-1,"say":"Now you try! Bring the last four home.\nMade a mistake? Undo is always free."}]},{"number":26,"title":"Crescent","tier":"Medium","kind":"cross","rows":2,"width":2,"entries":[0,0,1,1],"docks":[0,1,4,3],"queues":[[1,4],[3,0,4,1,0],[4,0],[1,3,3]],"stones":[1,0,0,1],"turns":3,"send_cost":1}]</script>
+<script type="x-shader" id="vertex">
+attribute vec2 place, uv;
+uniform vec2 size;
+varying vec2 UV;
+void main() { UV = uv; gl_Position = vec4(place.x / size.x * 2.0 - 1.0, 1.0 - place.y / size.y * 2.0, 0.0, 1.0); }
+</script>
+<script type="x-shader" id="fragment">
+// game/stream.gdshader, for the web. mode: 0 a stream, 1 the pond, 2 the eddy.
+precision highp float;
+uniform sampler2D water;
+uniform float time, live, seed, mode, shore, foot;
+varying vec2 UV;
+const float WIDTH = 64.0, TAU = 6.2831853;
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float sparkle(vec2 p, vec2 cell, float often, float salt) {
+  vec2 id = floor(p / cell);
+  float h = hash(id + salt);
+  vec2 at = (0.25 + 0.5 * vec2(fract(h * 17.0), fract(h * 41.0))) * cell;
+  vec2 d = abs(p - id * cell - at);
+  float blink = pow(max(0.0, sin(time * (1.6 + 1.6 * h) + h * 60.0)), 10.0) * step(1.0 - often, fract(h * 91.0));
+  return clamp((1.0 / (1.0 + d.x * d.y * 1.5 + dot(d, d) * 0.05) - 0.06) * 1.35, 0.0, 1.0) * blink;
+}
+void main() {
+  bool stream = mode < 0.5, pond = mode > 0.5 && mode < 1.5;
+  vec2 p, flow;
+  float ax = 0.0, rim = 1.0;
+  if (stream) { p = vec2((UV.x - 0.5) * WIDTH, UV.y); ax = abs(p.x); flow = vec2(0.0, mix(34.0, 92.0, live)); }
+  else if (pond) { p = UV; flow = vec2(7.0, 4.0); }
+  else { float r = length(UV); rim = 1.0 - smoothstep(0.86, 1.0, r); p = vec2((atan(UV.y, UV.x) / TAU + 0.35 * r) * 440.0, r * 150.0); flow = vec2(-26.0, -13.0); }
+  vec2 q = p + vec2(seed * 37.0, seed * 61.0);
+  vec2 squash = stream ? vec2(1.0 / 150.0, 1.0 / 270.0) : pond ? vec2(1.0 / 330.0, 1.0 / 250.0) : vec2(1.0 / 170.0);
+  vec2 u1 = (q - flow * time) * squash;
+  vec2 u2 = (q * vec2(1.0, 1.06) - flow * time * 0.62 + vec2(4.0, 0.0) * sin(time * 0.7)) * squash * 1.63 + 0.37;
+  vec3 a = texture2D(water, u1).rgb, b = texture2D(water, u2).rgb;
+  vec2 slope = a.rg + b.rg - 1.0;
+  float deep = stream ? 1.0 - pow(ax / 32.0, 2.4) : pond ? 0.8 : 1.0 - 0.45 * length(UV);
+  deep = clamp(deep + 0.22 * slope.x, 0.0, 1.0);
+  vec3 col = stream ? mix(mix(vec3(0.10, 0.50, 0.68), vec3(0.16, 0.80, 0.90), live), mix(vec3(0.030, 0.215, 0.44), vec3(0.015, 0.42, 0.78), live), deep)
+                    : mix(vec3(0.08, 0.46, 0.68), vec3(0.030, 0.26, 0.52), deep);
+  if (stream) {
+    float w = p.x + 5.0 * sin(p.y * 0.030 - time * 1.7 + seed);
+    float ribbon = smoothstep(0.60, 0.84, texture2D(water, vec2(w / 105.0 + seed * 0.17, (p.y - flow.y * time * 1.15) / 620.0)).g);
+    col = mix(col, mix(vec3(0.10, 0.42, 0.66), vec3(0.30, 0.86, 0.98), live), ribbon * mix(0.35, 0.6, live) * (1.0 - smoothstep(22.0, 31.0, ax)));
+  }
+  float net = smoothstep(0.06, 0.55, min(texture2D(water, u1 * 1.25 + slope * 0.05).b, texture2D(water, u2 * 0.8 - slope * 0.05 + 0.5).b));
+  col += mix(vec3(0.10, 0.34, 0.40), vec3(0.34, 0.62, 0.52), live) * net * (stream ? mix(0.30, 0.42, live) : 0.42);
+  vec3 n = normalize(vec3(-slope * 1.1, 1.0));
+  col *= 0.72 + 0.5 * clamp(dot(n, normalize(vec3(-0.55, -0.6, 0.6))), 0.0, 1.0);
+  float gloss = pow(clamp(dot(n, normalize(vec3(-0.42, -0.42, 0.95))), 0.0, 1.0), 42.0);
+  col += vec3(0.85, 0.97, 1.0) * smoothstep(0.55, 1.0, gloss) * (stream ? mix(0.15, 0.40, live) : 0.22);
+  float edge = rim;
+  if (stream) {
+    col *= mix(1.0, 0.62, smoothstep(27.0, 32.0, ax));
+    float lap = 27.2 - 3.6 * a.r - 1.6 * sin(p.y * 0.055 - time * 2.6 + sign(p.x) * 1.7);
+    float foam = smoothstep(lap, lap + 1.6, ax) * (1.0 - smoothstep(lap + 2.4, lap + 6.5, ax)) * smoothstep(0.32, 0.62, b.g + 0.18 * live);
+    col = mix(col, vec3(0.93, 0.99, 1.0), foam * mix(0.45, 0.92, live));
+    col += vec3(1.0, 1.0, 0.94) * sparkle(p - flow * time * 0.55 + seed * 13.0, vec2(24.0, 46.0), mix(0.17, 0.4, live), seed) * mix(0.6, 1.0, live) * (1.0 - smoothstep(24.0, 31.0, ax));
+    edge = 1.0 - smoothstep(30.5, 32.0, ax);
+  } else if (pond) {
+    col += vec3(1.0, 1.0, 0.94) * sparkle(p - flow * time * 0.5, vec2(74.0, 58.0), 0.6, 5.0) * 0.8;
+    float in_ = p.y - shore - 6.0 * sin(p.x * 0.021 + 1.0) - 4.0 * sin(p.x * 0.047);
+    col = mix(col, vec3(0.38, 0.70, 0.85), 1.0 - smoothstep(2.0, 4.0, in_));
+    col = mix(col, vec3(0.80, 0.92, 0.98), 0.5 * smoothstep(5.0, 6.5, in_) * (1.0 - smoothstep(7.5, 9.0, in_)));
+    col = mix(col, vec3(0.051, 0.247, 0.471), smoothstep(foot - 190.0, foot - 4.0, p.y));   // into the page below
+    edge = smoothstep(-1.0, 1.0, in_);
+  } else {
+    float r = length(UV), arm = 0.5 + 0.5 * sin(atan(UV.y, UV.x) * 3.0 + r * 9.0 + time * 1.5 + slope.x * 2.0);
+    col = mix(col, vec3(0.62, 0.90, 0.98), smoothstep(0.80, 0.98, arm + 0.10 * a.b) * 0.55 * smoothstep(0.05, 0.4, r));
+    col *= mix(0.62, 1.0, smoothstep(0.0, 0.45, r));
+  }
+  gl_FragColor = vec4(min(col, 1.0) * edge, edge);
+}
+</script>
+<script src="river.js"></script>
+</body>
+</html>

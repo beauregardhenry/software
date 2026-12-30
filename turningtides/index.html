@@ -1,41 +1,213 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Turning Tides</title>
-<meta name="description" content="Turning Tides is a calm, hard puzzle for iPhone. Choose which way the tide runs, and empty every pool.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turning Tides, a calm and hard logic puzzle for iPhone</title>
+<meta name="description" content="One swipe moves every piece in the pool. Line up three of a kind and empty it. 200 hard puzzles and a new one every day, $4.99 once, with no ads and no timers. Play three of them on this page.">
+<meta name="theme-color" content="#0b5a6d">
+<link rel="canonical" href="https://software.withsasquatch.com/turningtides/">
 <link rel="icon" href="icon.png">
-<style>
-:root{--bg:#fff;--fg:#0f3040;--muted:#48636f;--accent:#0b6b7d;--card:#e8f5f5}
-@media (prefers-color-scheme:dark){:root{--bg:#0a2630;--fg:#eaf6f6;--muted:#a6c3ca;--accent:#6fd0d8;--card:#123743}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
-h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .4rem}
-h2{font-size:1.25rem;margin:2rem 0 .4rem}
-p,li{color:var(--fg)}
-a{color:var(--accent);overflow-wrap:anywhere}
-.muted{color:var(--muted)}
-.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
-.brand img{width:56px;height:56px;border-radius:13px}
-.brand a{font-weight:700;text-decoration:none;color:var(--fg);font-size:1.15rem}
-.card{background:var(--card);border-radius:16px;padding:1.25rem 1.4rem;margin:1.5rem 0}
-footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
-</style></head>
-<body><main>
-<div class="brand"><img src="icon.png" alt=""><a href="./">Turning Tides</a></div>
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://software.withsasquatch.com/turningtides/">
+<meta property="og:title" content="Turning Tides: one swipe moves everything">
+<meta property="og:description" content="A calm, hard logic puzzle for iPhone. Play three pools right on the page.">
+<meta property="og:image" content="https://software.withsasquatch.com/turningtides/img/share.jpg">
+<meta property="og:image:alt" content="Turning Tides, over bright water running up a beach">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/pieces.webp">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#more">Skip the playable pool</a>
 
-<h1>Turn the tide.</h1>
-<p class="muted">Turning Tides is a calm, hard puzzle for iPhone. Swipe, and every starfish, shell and strand of seaweed in the
-tide pool slides that way until something stops it. Three of a kind in a line wash away, and an empty pool is a win. 200 pools,
-a new one every day, no timer, no luck, and as many undos as you like.</p>
-<p><strong>Not out yet.</strong> It's on its way to the App Store.</p>
-<div class="card">
-<p><strong>Private by design.</strong> It never connects to the internet, and your progress stays on your phone.
-There are no ads, no tracking and no accounts to create.</p>
-<p><a href="privacy/">Read the privacy policy</a></p>
-</div>
-<p>Questions or ideas? <a href="support/">Get support</a> or email
-<a href="mailto:turningtides@withsasquatch.com">turningtides@withsasquatch.com</a>.</p>
+<header class="hero" id="hero">
+  <canvas id="sea"></canvas>
+  <div class="shade"></div>
+  <div class="top"><img src="img/logo.webp" width="768" height="360" alt="Turning Tides"><a href="support/">Support</a></div>
 
-<footer>Turning Tides, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></footer>
-</main></body></html>
+  <div class="pitch">
+    <h1>One swipe moves everything.</h1>
+    <p>A calm, hard puzzle for iPhone. Line up three of a kind and empty the pool.</p>
+    <span class="buy soon" data-buy>Coming soon to the App Store</span>
+    <p class="price">$4.99 once. No ads, no extras, no timers.</p>
+  </div>
+
+  <div class="play" id="play">
+    <div class="sign"><div><strong id="title">Level 1</strong><span id="fewest"></span></div><p class="count"><b id="count">0</b> <span id="word">tides</span></p></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="board" id="board" tabindex="0" role="group" aria-label="A pool you can play. Use the arrow keys, or the four buttons, to run the tide." aria-describedby="told">
+      <canvas id="things"></canvas>
+      <button type="button" class="way up" data-way="3" aria-label="Run the tide up"></button>
+      <button type="button" class="way left" data-way="2" aria-label="Run the tide left"></button>
+      <button type="button" class="way right" data-way="0" aria-label="Run the tide right"></button>
+      <button type="button" class="way down" data-way="1" aria-label="Run the tide down"></button>
+      <img id="seal" src="img/seal.webp" width="560" height="560" alt="">
+      <div class="done" id="done" role="dialog" aria-labelledby="praise" hidden>
+        <h2 id="praise" tabindex="-1">Washed clean</h2>
+        <p id="score"></p>
+        <p id="next-words"></p>
+        <button class="plate" id="on" type="button"></button>
+        <span class="buy soon" data-buy>Coming soon to the App Store</span>
+      </div>
+    </div>
+    <p class="hidden" id="told"></p>
+    <div class="controls">
+      <button class="plate" id="undo" type="button" disabled>Undo</button>
+      <button class="plate" id="show" type="button">Show me</button>
+      <button class="plate" id="restart" type="button">Restart</button>
+      <button class="plate" id="sound" type="button" aria-pressed="false" aria-label="Bells"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 5-2 6.5-2 7.5h15c0-1-2-2.5-2-7.5A5.5 5.5 0 0 0 12 3Zm-2 15a2 2 0 0 0 4 0Z" fill="currentColor"/><path class="slash" d="M4 3 20 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="more">
+  <section class="deep">
+    <div class="words">
+      <h2>It gets deep.</h2>
+      <p class="lead">Every bubble is one of the 200 pools. The lower it sits, the more tides it takes to empty, even if you play it perfectly. The gold ones are here for you to try.</p>
+    </div>
+    <div class="bed">
+      <svg viewBox="0 0 217 20" preserveAspectRatio="none" role="img" aria-label="The fewest tides each level takes, from 3 at the start to 14 near the end">
+        <path class="wet" d="M0 -1.50L1 -1.50L2 -1.48L3 -1.45L4 -1.39L5 -1.26L6 -1.04L7 -0.70L8 -0.22L9 0.41L10 1.18L11 2.05L12 3.00L13 3.95L14 4.87L15 5.72L16 6.49L17 7.20L18 7.86L19 8.46L20 8.99L21 9.40L22 9.70L23 9.89L24 9.97L25 9.97L26 9.91L27 9.78L28 9.59L29 9.35L30 9.10L31 8.85L32 8.61L33 8.42L34 8.29L35 8.21L36 8.19L37 8.24L38 8.37L39 8.61L40 8.95L41 9.37L42 9.83L43 10.25L44 10.59L45 10.83L46 10.97L47 11.04L48 11.04L49 11.01L50 10.93L51 10.82L52 10.68L53 10.52L54 10.38L55 10.26L56 10.17L57 10.10L58 10.03L59 9.95L60 9.86L61 9.77L62 9.69L63 9.67L64 9.69L65 9.77L66 9.86L67 9.95L68 10.01L69 10.05L70 10.08L71 10.10L72 10.13L73 10.20L74 10.33L75 10.53L76 10.80L77 11.11L78 11.42L79 11.68L80 11.87L81 11.98L82 12.01L83 11.96L84 11.83L85 11.60L86 11.28L87 10.92L88 10.58L89 10.37L90 10.35L91 10.56L92 10.94L93 11.43L94 11.93L95 12.35L96 12.68L97 12.89L98 13.00L99 13.04L100 13.01L101 12.92L102 12.76L103 12.53L104 12.25L105 11.94L106 11.65L107 11.40L108 11.19L109 11.01L110 10.85L111 10.68L112 10.52L113 10.38L114 10.27L115 10.19L116 10.15L117 10.13L118 10.15L119 10.19L120 10.27L121 10.38L122 10.52L123 10.69L124 10.87L125 11.06L126 11.28L127 11.57L128 11.93L129 12.37L130 12.83L131 13.25L132 13.59L133 13.83L134 13.97L135 14.02L136 14.00L137 13.92L138 13.78L139 13.57L140 13.34L141 13.12L142 12.95L143 12.86L144 12.86L145 12.90L146 12.96L147 13.02L148 13.05L149 13.07L150 13.06L151 13.03L152 12.97L153 12.91L154 12.85L155 12.81L156 12.81L157 12.85L158 12.91L159 12.98L160 13.04L161 13.10L162 13.17L163 13.26L164 13.38L165 13.52L166 13.68L167 13.82L168 13.93L169 14.01L170 14.05L171 14.07L172 14.05L173 14.01L174 13.93L175 13.82L176 13.68L177 13.53L178 13.42L179 13.35L180 13.37L181 13.48L182 13.68L183 13.95L184 14.25L185 14.53L186 14.76L187 14.92L188 15.01L189 15.04L190 15.02L191 14.96L192 14.85L193 14.70L194 14.53L195 14.37L196 14.24L197 14.16L198 14.11L199 14.09L200 14.09L201 14.08L202 14.05L203 14.01L204 13.93L205 13.82L206 13.68L207 13.52L208 13.38L209 13.25L210 13.15L211 13.05L212 12.95L213 12.82L214 12.68L215 12.52L216 12.38L217 12.27" vector-effect="non-scaling-stroke"/>
+        <path class="pools" d="M14 3h0M15 4h0M16 5h0M17 4h0M18 6h0M19 6h0M20 7h0M21 8h0M22 7h0M23 9h0M24 6h0M25 6h0M26 8h0M27 7h0M28 6h0M29 6h0M30 6h0M31 7h0M32 6h0M33 7h0M34 7h0M35 6h0M36 6h0M37 6h0M38 7h0M39 6h0M40 6h0M41 7h0M42 7h0M43 6h0M44 6h0M45 6h0M46 6h0M47 10h0M48 8h0M49 6h0M50 8h0M51 7h0M52 7h0M53 8h0M54 7h0M55 6h0M56 9h0M57 7h0M58 8h0M59 7h0M60 6h0M61 6h0M62 8h0M63 6h0M64 7h0M65 6h0M66 6h0M67 8h0M68 8h0M69 7h0M70 9h0M71 6h0M72 6h0M73 7h0M74 7h0M75 8h0M76 7h0M77 8h0M78 6h0M79 6h0M80 8h0M81 8h0M82 11h0M83 8h0M84 6h0M85 7h0M86 6h0M87 8h0M88 8h0M89 7h0M90 6h0M91 7h0M92 7h0M93 7h0M94 7h0M95 6h0M96 7h0M97 10h0M98 6h0M99 12h0M100 7h0M101 6h0M102 8h0M103 6h0M104 7h0M105 8h0M106 10h0M107 7h0M108 6h0M109 7h0M110 9h0M111 7h0M112 7h0M113 7h0M114 7h0M115 7h0M116 9h0M117 8h0M118 7h0M119 7h0M120 7h0M121 6h0M122 6h0M123 9h0M124 7h0M125 6h0M126 7h0M127 8h0M128 10h0M129 10h0M130 8h0M131 7h0M132 7h0M133 8h0M134 9h0M135 13h0M136 8h0M137 6h0M138 7h0M139 6h0M140 8h0M141 7h0M142 7h0M143 8h0M144 8h0M145 9h0M146 11h0M147 8h0M148 10h0M149 12h0M150 9h0M151 8h0M152 8h0M153 8h0M154 8h0M155 8h0M156 10h0M157 8h0M158 11h0M159 9h0M160 9h0M161 7h0M162 12h0M163 10h0M164 9h0M165 8h0M166 7h0M167 8h0M168 10h0M169 8h0M170 9h0M171 13h0M172 11h0M173 6h0M174 11h0M175 12h0M176 10h0M177 9h0M178 8h0M179 10h0M180 7h0M181 7h0M182 7h0M183 9h0M184 7h0M185 9h0M186 12h0M187 11h0M188 10h0M189 14h0M190 8h0M191 8h0M192 9h0M193 9h0M194 9h0M195 12h0M196 11h0M197 9h0M198 8h0M199 12h0M200 7h0M201 13h0M202 7h0M203 9h0M204 12h0M205 12h0M206 10h0M207 8h0M208 10h0M209 12h0M210 8h0M211 11h0M212 11h0M213 10h0" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="sand" style="clip-path:polygon(0.00% 0.00%,0.46% 0.00%,0.92% 0.00%,1.38% 0.00%,1.84% 0.00%,2.30% 0.00%,2.76% 0.00%,3.23% 0.00%,3.69% 0.00%,4.15% 2.06%,4.61% 5.88%,5.07% 10.27%,5.53% 14.98%,5.99% 19.76%,6.45% 24.36%,6.91% 28.60%,7.37% 32.47%,7.83% 36.02%,8.29% 39.31%,8.76% 42.32%,9.22% 44.94%,9.68% 47.01%,10.14% 48.51%,10.60% 49.43%,11.06% 49.85%,11.52% 49.87%,11.98% 49.53%,12.44% 48.88%,12.90% 47.93%,13.36% 46.77%,13.82% 45.50%,14.29% 44.23%,14.75% 43.07%,15.21% 42.12%,15.67% 41.43%,16.13% 41.04%,16.59% 40.95%,17.05% 41.20%,17.51% 41.87%,17.97% 43.04%,18.43% 44.75%,18.89% 46.86%,19.35% 49.14%,19.82% 51.25%,20.28% 52.96%,20.74% 54.15%,21.20% 54.85%,21.66% 55.18%,22.12% 55.22%,22.58% 55.05%,23.04% 54.65%,23.50% 54.08%,23.96% 53.38%,24.42% 52.62%,24.88% 51.92%,25.35% 51.32%,25.81% 50.87%,26.27% 50.50%,26.73% 50.15%,27.19% 49.76%,27.65% 49.29%,28.11% 48.83%,28.57% 48.47%,29.03% 48.33%,29.49% 48.47%,29.95% 48.83%,30.41% 49.29%,30.88% 49.73%,31.34% 50.07%,31.80% 50.27%,32.26% 50.41%,32.72% 50.51%,33.18% 50.67%,33.64% 51.00%,34.10% 51.63%,34.56% 52.63%,35.02% 53.99%,35.48% 55.55%,35.94% 57.10%,36.41% 58.41%,36.87% 59.36%,37.33% 59.89%,37.79% 60.04%,38.25% 59.81%,38.71% 59.15%,39.17% 58.00%,39.63% 56.41%,40.09% 54.60%,40.55% 52.92%,41.01% 51.86%,41.47% 51.77%,41.94% 52.79%,42.40% 54.71%,42.86% 57.15%,43.32% 59.63%,43.78% 61.77%,44.24% 63.39%,44.70% 64.44%,45.16% 64.99%,45.62% 65.18%,46.08% 65.04%,46.54% 64.60%,47.00% 63.81%,47.47% 62.67%,47.93% 61.26%,48.39% 59.72%,48.85% 58.25%,49.31% 56.99%,49.77% 55.95%,50.23% 55.07%,50.69% 54.25%,51.15% 53.42%,51.61% 52.62%,52.07% 51.92%,52.53% 51.35%,53.00% 50.95%,53.46% 50.73%,53.92% 50.66%,54.38% 50.73%,54.84% 50.95%,55.30% 51.35%,55.76% 51.92%,56.22% 52.62%,56.68% 53.45%,57.14% 54.33%,57.60% 55.28%,58.06% 56.40%,58.53% 57.83%,58.99% 59.67%,59.45% 61.84%,59.91% 64.14%,60.37% 66.25%,60.83% 67.96%,61.29% 69.15%,61.75% 69.83%,62.21% 70.10%,62.67% 70.02%,63.13% 69.62%,63.59% 68.89%,64.06% 67.87%,64.52% 66.71%,64.98% 65.59%,65.44% 64.75%,65.90% 64.32%,66.36% 64.28%,66.82% 64.50%,67.28% 64.81%,67.74% 65.10%,68.20% 65.27%,68.66% 65.34%,69.12% 65.29%,69.59% 65.13%,70.05% 64.86%,70.51% 64.53%,70.97% 64.23%,71.43% 64.04%,71.89% 64.04%,72.35% 64.23%,72.81% 64.53%,73.27% 64.88%,73.73% 65.21%,74.19% 65.52%,74.65% 65.87%,75.12% 66.32%,75.58% 66.92%,76.04% 67.62%,76.50% 68.38%,76.96% 69.08%,77.42% 69.65%,77.88% 70.05%,78.34% 70.27%,78.80% 70.34%,79.26% 70.27%,79.72% 70.05%,80.18% 69.65%,80.65% 69.08%,81.11% 68.38%,81.57% 67.67%,82.03% 67.08%,82.49% 66.76%,82.95% 66.85%,83.41% 67.40%,83.87% 68.41%,84.33% 69.77%,84.79% 71.26%,85.25% 72.67%,85.71% 73.81%,86.18% 74.60%,86.64% 75.04%,87.10% 75.20%,87.56% 75.12%,88.02% 74.81%,88.48% 74.25%,88.94% 73.51%,89.40% 72.67%,89.86% 71.86%,90.32% 71.21%,90.78% 70.78%,91.24% 70.55%,91.71% 70.47%,92.17% 70.43%,92.63% 70.38%,93.09% 70.27%,93.55% 70.05%,94.01% 69.65%,94.47% 69.08%,94.93% 68.38%,95.39% 67.62%,95.85% 66.89%,96.31% 66.27%,96.77% 65.74%,97.24% 65.26%,97.70% 64.73%,98.16% 64.11%,98.62% 63.38%,99.08% 62.62%,99.54% 61.92%,100.00% 61.35%,100% 100%,0 100%)"></div>
+      <span class="depth" style="left:6.45%;top:15.00%">3 tides</span><span class="depth deepest" style="left:87.10%;top:75.20%">14 tides</span><a class="pin" href="#play" data-pin="0" style="left:6.45%;top:15.00%" aria-label="Level 1, 3 tides. Play it at the top of the page">1</a><a class="pin" href="#play" data-pin="1" style="left:7.83%;top:20.00%" aria-label="Level 4, 4 tides. Play it at the top of the page">4</a><a class="pin" href="#play" data-pin="2" style="left:47.93%;top:35.00%" aria-label="Level 91, 7 tides. Play it at the top of the page">91</a>
+      <div class="tiers"><p style="left:11.06%"><strong>Med-hard</strong>11 to 70</p><p style="left:38.71%"><strong>Hard</strong>71 to 140</p><p style="left:70.97%"><strong>Hard+</strong>141 to 200</p></div>
+    </div>
+  </section>
+
+  <div class="beach">
+  <section class="kind">
+    <h2>Hard, but never against you.</h2>
+    <p class="lead">Every pool can be won. There’s no luck in it, so the same tides always do the same, and every win is yours.</p>
+    <ul>
+      <li><img src="img/ahead.webp" width="760" height="863" loading="lazy" alt="A pool with every piece ringed where it would land"><h3>Look before you let go</h3><p>Hold your finger down and each piece shows where it would land. Slide it back to think again.</p></li>
+      <li><img src="img/show-me.webp" width="760" height="863" loading="lazy" alt="A pool with a fingertip pointing up"><h3>Stuck? Show me</h3><p>It gives you the next tide and leaves the rest to you. Undo is always free, too.</p></li>
+      <li><div class="gold"><img src="img/seal.webp" width="560" height="560" loading="lazy" alt="A gold seal"></div><h3>Then go for gold</h3><p>Win in the fewest tides, without Undo or help, and the pool earns a gold seal.</p></li>
+    </ul>
+  </section>
+
+  <section class="daily">
+    <div>
+      <h2>A new pool every day.</h2>
+      <p class="lead">Everyone gets the same one, gentler on Monday and hardest on Sunday. Miss a day and nothing happens. There’s no streak to lose, and the calendar keeps every pool for you.</p>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="img/home.webp" width="640" height="1391" loading="lazy" alt="The Home screen, with Play and today’s pool"></div>
+      <div class="phone"><img src="img/calendar.webp" width="640" height="1391" loading="lazy" alt="The calendar, with a piece for every day"></div>
+    </div>
+  </section>
+
+  <section class="answers">
+    <h2>Before you buy</h2>
+    <dl>
+      <div><dt>Is $4.99 really all of it?</dt><dd>Yes. You pay once and the whole game is yours: 200 pools, and a new one every day. There are no ads, no in-app purchases, no subscription and no account to create.</dd></div>
+      <div><dt>Is it too hard for me?</dt><dd>It starts with ten short lessons, and then it does get hard. Every pool is open from the start, so when one has you beaten you can try another.</dd></div>
+      <div><dt>Will it rush me?</dt><dd>Never. There are no timers, no lives and no countdowns. Leave in the middle of a pool and it’s just as you left it when you come back.</dd></div>
+      <div><dt>What does it run on?</dt><dd>Any iPhone with iOS 15 or later.</dd></div>
+      <div><dt>Does it need the internet?</dt><dd>No. It never connects to it, so it plays just as well on a plane.</dd></div>
+      <div><dt>What do you learn about me?</dt><dd>Nothing. The game collects no data and has no tracking. The <a href="privacy/">privacy policy</a> is short.</dd></div>
+      <div><dt>I don’t see colors well. Can I play?</dt><dd>Yes. Every kind of piece has its own shape.</dd></div>
+      <div><dt>What if it isn’t for me?</dt><dd>Apple handles refunds for App Store purchases. You can ask for one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</dd></div>
+    </dl>
+  </section>
+  </div>
+</main>
+
+<svg class="foam" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path class="wet" d="M-9 62C70 40 100 70 240 84S430 50 560 36 750 66 880 70 1080 20 1209 38"/><path class="line" d="M-9 74C70 52 100 82 240 96S430 62 560 48 750 78 880 82 1080 32 1209 50"/></svg>
+<section class="in">
+  <h2>Your turn.</h2>
+  <p class="lead" id="tally">200 pools, and a new one tomorrow.</p>
+  <div class="close">
+    <div><span class="buy soon" data-buy>Coming soon to the App Store</span></div>
+      </div>
+</section>
+
+<footer><span>Turning Tides, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></span><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:turningtides@withsasquatch.com">turningtides@withsasquatch.com</a></footer>
+
+
+<script type="application/json" id="levels">{"total":200,"levels":[{"number":1,"name":"First tide","pool":["#######","#######","#.....#","#0.010#","#11...#","#.....#","#######","#######"],"best":3,"say":"","won":"That was level 1 of 200, and the gentlest. The next has four starfish, and they have to go together.","go":"","whys":{"###############.....##0.010##11...##.....############### 1":["apart","01"],"###############.....##0.010##11...##.....############### 3":["apart","01"]}},{"number":4,"name":"All four at once","pool":["#######","#4...0#","#.4...#","#....0#","#...0.#","#.40..#","#######","#######"],"best":4,"say":"Four of a kind have to go together. Wash away three, and one is left behind.","won":"You’re reading the water now. The next one is where the game really starts.","go":"Try a trickier one","whys":{"########4...0##.4...##....0##...0.##.40..############### 0":["few","0"],"########4...0##.4...##....0##...0.##.40..############### 1":["few","0"],"########4...0##.4...##....0##...0.##.40..############### 3":["few","0"],"########40...##4....##0....##0....##40...############### 0":["few","0"],"########4....##4....##0....##00...##40...############### 0":["few","0"]}},{"number":91,"name":"Spindle","pool":["#.0050#","#..4.4#","##4..##","##..4##","##445##","#5.5.3#","#33...#","#######"],"best":7,"say":"Rated Hard. Look before you let go, and take your time.","won":"That pool is rated Hard, and the game has 60 that are harder still.","go":"Try a Hard one","whys":{"#.0050##..4.4###4..####..4####445###5.5.3##33...######## 1":["stay","5"],"#.0050##..4.4###4..####..4####445###5.5.3##33...######## 2":["few","4"],"#.0050##..4.4###4..####..4####445###5.5.3##33...######## 3":["few","4"],"#.0050##....4###...####...####445###..553##...33######## 1":["few","5"],"#.0050##....4###...####...####445###..553##...33######## 3":["few","5"],"#0050.##4....###...####...####445###553..##33...######## 3":["stay","5"],"#0....##4....###...####...####0..###.450.##5545.######## 0":["apart","4"],"#0....##4....###...####...####0..###.450.##5545.######## 2":["apart","4"],"#0050.##.5.5.###...####...####...###5....##.....######## 0":["stay","5"],"#0050.##.5.5.###...####...####...###5....##.....######## 2":["stay","5"],"#.....##0....###...####...####...###.....##.0.0.######## 0":["apart","0"],"#.....##0....###...####...####...###.....##.0.0.######## 2":["apart","0"]}}]}</script>
+<script type="x-shader" id="vertex">
+attribute vec2 place;
+uniform float flip;
+varying vec2 UV;
+void main() { UV = place * 0.5 + 0.5; if (flip > 0.5) UV.y = 1.0 - UV.y; gl_Position = vec4(place, 0.0, 1.0); }
+</script>
+<script type="x-shader" id="noise">
+// The four below are game/ground.gdshader, light.gdshader and pool.gdshader, for the web.
+precision highp float;
+varying vec2 UV;
+uniform vec2 size;
+float hash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+</script>
+<script type="x-shader" id="ground">
+void main() {
+  vec2 px = UV * size;
+  gl_FragColor = vec4(noise(px / 46.0) * 0.6 + noise(px / 17.0) * 0.4, 0.73 * noise(px / 13.0) + 0.27 * noise(px / 5.0), noise(px / 34.0), 1.0);
+}
+</script>
+<script type="x-shader" id="light">
+uniform float clock;
+float web(vec2 p, float t) {
+  vec2 i = floor(p), f = fract(p);
+  float first = 9.0, second = 9.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 o = vec2(float(x), float(y));
+    float h = hash(i + o + 3.7);
+    vec2 at = o + 0.5 + 0.38 * vec2(sin(t + h * 6.283), cos(t * 0.8 + h * 17.0)) - f;
+    float d = dot(at, at);
+    if (d < first) { second = first; first = d; } else if (d < second) { second = d; }
+  }
+  return 1.0 - smoothstep(0.0, 0.34, sqrt(second) - sqrt(first));
+}
+void main() {
+  vec2 p = UV * size / 120.0;
+  vec2 bend = vec2(noise(p * 0.9 + clock * 0.2), noise(p * 0.9 + 31.0 - clock * 0.2)) * 0.9;
+  float a = web(p + bend, clock * 0.7), b = web(p * 1.7 - bend + 11.0, clock * 0.9);
+  gl_FragColor = vec4(vec3(a * a * 0.65 + a * b * 0.55), 1.0);
+}
+</script>
+<script type="x-shader" id="whole">
+uniform vec4 board;
+uniform sampler2D sand, ground, light;
+void main() {
+  vec2 px = UV * size, in_board = px - board.xy, half_size = board.zw * 0.5;
+  float cell = board.z / 7.0;
+  vec2 q = abs(in_board - half_size) - half_size + 22.0;
+  float edge = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 30.0;
+  float lit = texture2D(light, UV).r;
+  vec3 uneven = texture2D(ground, UV).rgb;
+  float stones = uneven.r;
+  vec3 open = mix(vec3(0.05, 0.42, 0.50), vec3(0.02, 0.24, 0.36), UV.y) * (0.82 + 0.36 * stones);
+  open += vec3(0.30, 0.55, 0.50) * lit * 0.40;
+  vec3 bed = mix(vec3(0.03, 0.27, 0.42), vec3(0.02, 0.18, 0.33), in_board.y / board.w) * (0.9 + 0.2 * stones);
+  bed += vec3(0.25, 0.60, 0.65) * lit * 0.20;
+  vec2 grid = abs(fract(in_board / cell) - 0.5);
+  bed += vec3(0.10, 0.22, 0.25) * 0.55 * smoothstep(0.475, 0.5, max(grid.x, grid.y));
+  float deep = texture2D(sand, in_board / board.zw).r * 2.0;
+  float ragged = (uneven.g - 0.5) * 0.30, one = deep + ragged - 0.5, two = deep + ragged - 1.5;
+  float grain = hash(floor(px * 0.75)), rows = sin(in_board.y / 7.5 + 7.2 * uneven.b);
+  vec3 dry = mix(vec3(0.80, 0.66, 0.44), vec3(0.88, 0.75, 0.53), uneven.b) + (grain - 0.5) * 0.07 + 0.018 * rows;
+  vec3 heap = dry * vec3(0.74, 0.63, 0.52) + 0.03 * rows;
+  vec3 bottom = mix(bed, vec3(0.62, 0.86, 0.86), smoothstep(-0.13, -0.03, one) * 0.55);
+  bottom = mix(bottom, dry * (0.80 + 0.20 * smoothstep(0.0, 0.25, one)), smoothstep(-0.03, 0.02, one));
+  bottom = mix(bottom, heap, smoothstep(-0.03, 0.03, two));
+  bottom += vec3(0.10, 0.10, 0.06) * lit * 0.5 * step(0.0, one);
+  vec3 c = mix(bottom, open, smoothstep(-1.0, 1.0, edge));
+  c = mix(c, vec3(0.80, 0.93, 0.88), 0.55 * (1.0 - smoothstep(1.0, 3.5, abs(edge - 1.0))));
+  c *= 1.0 - 0.30 * (1.0 - smoothstep(0.0, 14.0, edge)) * step(0.0, edge);
+  // down into the section below
+  gl_FragColor = vec4(mix(c, vec3(0.024, 0.227, 0.337), smoothstep(size.y - 150.0, size.y, px.y)), 1.0);
+}
+</script>
+<script src="tide.js"></script>
+</body>
+</html>

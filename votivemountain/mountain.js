@@ -101,7 +101,7 @@ if (typeof document !== "undefined") (() => {
   const count = (has, which = () => true) => list(has.flatMap((n, k) => n && which(k) ? [ONES[k](n)] : []));
 
   let m, which = 0, state = "climb", acts = [], pace = 1;      // climb, walk (the way home) or home
-  let walker = [0, 0], dusk = 0, said = [], homeRow = -1, glow = [], open = new Set(), marks = [], hint = -1, swing = 0, echo = -1, dead = false;
+  let walker = [0, 0], dusk = 0, said = [], homeRow = -1, glow = [], open = new Set(), marks = [], hint = -1, swing = 0, echo = -1, dead = false, settled = 0;
   let s = 1, sharp = 1, k = 1, tall = 600, clock = 0, dirty = true, playing = false;
   const won = new Set();
 
@@ -208,6 +208,7 @@ if (typeof document !== "undefined") (() => {
   function tap(r, c) {
     begin();
     if (state === "walk") { pace = 4; return; }
+    if (state === "home" && performance.now() < settled) return;
     const again = m.path[r] === c && (state === "home" || m.atSummit());
     if (again) return returnTo(r + 1);
     if (state === "home") return say(describe(r, c));
@@ -306,6 +307,7 @@ if (typeof document !== "undefined") (() => {
 
   function home() {
     state = "home"; homeRow = -0.5; pace = 1;
+    settled = performance.now() + 800;      // a tap meant to hurry the walk must not climb again before the end has been seen
     const merit = m.merit(), kept = m.kept(), all = made();
     if (!m.won()) {
       const first = said.findLastIndex((x, r) => m.on(r).type === SHRINE && !x.lit);

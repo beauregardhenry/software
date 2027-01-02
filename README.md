@@ -14,6 +14,8 @@ GitHub Pages serves this repository at https://software.withsasquatch.com. Each 
 - `turningtides/`: built the same way by `scripts/build-site.py` in the slack-tide repository (the game's first name), with
   `python3 scripts/build-site.py <this checkout>/turningtides`.
 - `starfishcove/`: Turning Tides' pages under its old name. Version 1.0.0 links to them, so they stay as they are.
+- `votivemountain/`: Votive Mountain's privacy policy and support, written by hand. The game has no front page yet.
+  Its Settings link to the privacy policy, and its App Store page to both, so their addresses stay as they are.
 - `isdi/`: a copy of the www.withsasquatch.com landing page as of December 21, 2026. It uses the
   shared `css/site.css`, `js/site.js` and `fonts/`. The scorecard numbers are in both the page and
   `js/site.js`; update them together from the ISDi release notes.

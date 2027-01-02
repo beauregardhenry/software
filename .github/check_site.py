@@ -17,8 +17,9 @@ from urllib.parse import unquote, urlsplit
 HOST = "software.withsasquatch.com"
 # App Store listings point at these. Add each new app here.
 APPS = ["samegoat", "makingroceries", "kistulentz", "lanternriver", "turningtides"]
-# Off the front page, but an app still links to them: Starfish Cove 1.0.0, now called Turning Tides.
-KEPT = ["starfishcove"]
+# Not on the site's front page, but these need their pages too. Starfish Cove 1.0.0, now called Turning Tides, still links
+# to its own. Votive Mountain isn't out yet: move it to APPS when the front page lists it.
+KEPT = ["starfishcove", "votivemountain"]
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 URLS = {"href", "src", "poster"}
 

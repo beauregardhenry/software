@@ -24,6 +24,8 @@
 <a class="skip" href="#more">Skip to how it plays</a>
 
 <header class="hero">
+  <picture><source media="(max-width:999px)" srcset="img/mountain-small.webp"><img class="mountain" src="img/mountain.webp" width="3360" height="1440" alt=""></picture>
+  <img class="mountain beyond" src="img/mountain.webp" width="3360" height="1440" alt="" loading="lazy">
   <div class="top"><img src="img/logo.webp" width="840" height="339" alt="Votive Mountain"><a href="support/">Support</a></div>
   <div class="pitch">
     <h1>What you do first is judged last.</h1>
@@ -31,12 +33,50 @@
     <span class="buy soon" data-buy>Coming soon to the App Store</span>
     <p class="small">No ads. No tracking. No timer.</p>
   </div>
-  <picture><source media="(max-width:699px)" srcset="img/mountain-small.webp"><img class="mountain" src="img/mountain.webp" width="2400" height="1029" alt="A pilgrim with a lantern and a lit shrine at the foot of a snowy peak, with a trail of lights up to the bell at its summit"></picture>
+
+  <section class="play" id="play" aria-label="A mountain to play">
+    <div class="sign">
+      <div class="line"><h2 id="title">Mountain 1</h2>
+      <div class="pins" role="group" aria-label="Choose a mountain">
+        <button type="button" data-pin="0" aria-label="Mountain 1" aria-current="true">1</button>
+        <button type="button" data-pin="1" aria-label="Mountain 5">5</button>
+        <button type="button" data-pin="2" aria-label="Mountain 11">11</button>
+        <button type="button" id="sound" aria-pressed="false" aria-label="Bells"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 5-2 6.5-2 7.5h15c0-1-2-2.5-2-7.5A5.5 5.5 0 0 0 12 3Zm-2 15a2 2 0 0 0 4 0Z" fill="currentColor"/><path class="slash" d="M4 3 20 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      </div></div>
+      <div class="line"><p id="goal">Devotions made: 0 of 2</p><button type="button" class="look" id="look">Look up</button></div>
+      <canvas id="strip" aria-hidden="true"></canvas>
+    </div>
+    <div class="view" id="view">
+      <canvas id="ground" aria-hidden="true"></canvas>
+      <canvas id="things" aria-hidden="true"></canvas>
+      <div class="slope" id="slope" role="group" aria-label="The mountain, from its foot to the summit. Left and right choose a place, up climbs to it, and down steps back." aria-describedby="told"><div id="all"></div></div>
+      <div class="done" id="done" role="dialog" aria-labelledby="praise" hidden>
+        <img id="seal" src="img/seal.webp" width="432" height="432" alt="A gold seal">
+        <h3 id="praise" tabindex="-1">Every one kept</h3>
+        <p id="score"></p>
+        <p id="words"></p>
+        <button class="plate" id="on" type="button"></button>
+        <button class="plain" id="again" type="button">Climb it again</button>
+      </div>
+    </div>
+    <div class="foot">
+      <canvas id="tally" aria-hidden="true"></canvas>
+      <p class="say" id="say" role="status"></p>
+      <p class="hidden" id="told" role="status"></p>
+      <div class="controls">
+        <button class="plate" id="back" type="button" disabled>Step back</button>
+        <button class="plate" id="restart" type="button" disabled>Start over</button>
+        <button class="plate" id="show" type="button">Show me</button>
+        <button class="plate" id="walk" type="button" disabled>Walk home</button>
+      </div>
+    </div>
+  </section>
+  <noscript><style>.play{display:none}</style></noscript>
 </header>
 
 <main id="more">
   <section class="leg day">
-    <div class="phone"><img src="img/climb.webp" width="640" height="1391" loading="lazy" alt="The climb by day: a pilgrim in the snow, with three places ringed for the next step"></div>
+    <div class="phone"><img src="img/climb.webp" width="864" height="1877" loading="lazy" alt="The climb by day: a pilgrim in the snow, with three places ringed for the next step"></div>
     <div>
       <h2>On the way up, you make vows.</h2>
       <p class="lead">Climb one step at a time, to one of the nearest places above you. Pass a shrine and you make a devotion: a vow to bring it incense, cairns or wildflowers. Only what you find after it, higher up, will count.</p>
@@ -52,7 +92,7 @@
       <p>The first vow you made is the last one you answer for.</p>
       <p>Didn’t bring home enough? Climb again from any step, and change only what went wrong.</p>
     </div>
-    <div class="phone"><img src="img/walk.webp" width="640" height="1391" loading="lazy" alt="The walk home at dusk: three shrines behind the pilgrim are lit, and the next is still dark"></div>
+    <div class="phone"><img src="img/walk.webp" width="864" height="1877" loading="lazy" alt="The walk home at dusk: three shrines behind the pilgrim are lit, and the next is still dark"></div>
   </section>
 
   <section class="range">
@@ -73,9 +113,9 @@
   <section class="kind">
     <h2>More to weigh on every climb.</h2>
     <ul>
-      <li><img src="img/votive.webp" width="760" height="863" loading="lazy" alt="Four votives to choose from, such as two cairns, or a bowl of incense and a lantern"><h3>Choose what to carry</h3><p>Step to a higher temple number three times in a row, and you find a votive. It helps you all the way home.</p></li>
-      <li><img src="img/key.webp" width="760" height="863" loading="lazy" alt="The list of symbols, from incense, cairns and wildflowers to the red gate"><h3>Never guess at a symbol</h3><p>Tap the ? to see what every one of them does, starting with those on your mountain.</p></li>
-      <li><img src="img/gold.webp" width="760" height="863" loading="lazy" alt="Back at the foot of the mountain with 177 merit, enough for the gold seal"><h3>Go back up for gold</h3><p>Reach the goal and the mountain is won. Bring home more and you earn the gold seal.</p></li>
+      <li><img src="img/votive.webp" width="1020" height="1158" loading="lazy" alt="Four votives to choose from, such as two cairns, or a bowl of incense and a lantern"><h3>Choose what to carry</h3><p>Step to a higher temple number three times in a row, and you find a votive. It helps you all the way home.</p></li>
+      <li><img src="img/key.webp" width="1020" height="1158" loading="lazy" alt="The list of symbols, from incense, cairns and wildflowers to the red gate"><h3>Never guess at a symbol</h3><p>Tap the ? to see what every one of them does, starting with those on your mountain.</p></li>
+      <li><img src="img/gold.webp" width="1020" height="1158" loading="lazy" alt="Back at the foot of the mountain with 177 merit, enough for the gold seal"><h3>Go back up for gold</h3><p>Reach the goal and the mountain is won. Bring home more and you earn the gold seal.</p></li>
     </ul>
   </section>
 
@@ -85,8 +125,8 @@
       <p class="lead">Everyone gets the same one, gentlest on Monday and longest on Sunday. Miss a day and nothing happens. There’s no streak to lose, and the calendar keeps every mountain for you.</p>
     </div>
     <div class="phones">
-      <div class="phone"><img src="img/home.webp" width="640" height="1391" loading="lazy" alt="The Home screen, with a light on the trail for every mountain climbed"></div>
-      <div class="phone"><img src="img/calendar.webp" width="640" height="1391" loading="lazy" alt="The calendar, with a shrine for every day, lit once its mountain is won"></div>
+      <div class="phone"><img src="img/home.webp" width="864" height="1877" loading="lazy" alt="The Home screen, with a light on the trail for every mountain climbed"></div>
+      <div class="phone"><img src="img/calendar.webp" width="864" height="1877" loading="lazy" alt="The calendar, with a shrine for every day, lit once its mountain is won"></div>
     </div>
   </section>
 
@@ -110,5 +150,38 @@
 </section>
 
 <footer><span>Votive Mountain, from <a href="https://software.withsasquatch.com/">WithSasquatch.com</a></span><a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="mailto:votivemountain@withsasquatch.com">votivemountain@withsasquatch.com</a></footer>
+<script type="application/json" id="mountains">{"total":200,"mountains":[
+  {"number":1,"goal":2,"rows":[". . _ . .",". _ Si2 _ .",". _ i c .",". i _ . .",". Si1 _ . .",". _ i _ .",". . _ c ."],"counts":true,"help":true,"arrows":3,"kinds":[0],"say":["Climb one step at a time. Tap the ringed snow.","A shrine. Pass it, and you vow to pass two bowls of incense further up.","The first bowl. Watch your vow count down.","Now you choose. Only what’s above a shrine counts for it."],"summit":"Two devotions made. Now walk home the way you came.","home":"You count again from nothing. What you passed last comes first.","won":"What you do first is judged last. That’s the whole idea.","go":"Climb mountain 1"},
+  {"number":5,"goal":7,"rows":["c Si3 . _ Sc3","i Sc3 i Sc2 i","c c Sc3 i i","i i Si3 c Si3",". Si2 . i i","i c Gi2 Gi2 i","Sc1 . i i Si2","Si2 c . _ Sc2","i i c Gc3 c","Sc1 . Sc1 c c","Gc2 Si1 . c c","Sc1 . c i Sc1","i i c Si1 c","Gc3 c c Sc1 Sc1"],"counts":true,"help":true,"arrows":0,"kinds":[0,1],"say":["Make 7 devotions and keep every one. A red gate opens if enough is already behind you. Look up before you vow."],"summit":"The summit. Walk home, and see if your vows hold.","home":"You count again from nothing.","won":"Shrines look up the mountain. Gates look down it.","go":"Climb mountain 5"},
+  {"number":11,"goal":54,"gold":61,"rows":["Sc1w3=10 Si2=4 i . c","Sw3=9 Sc1w2=9 i Kw1=7 w","Si2=5 c w . w","c Si1w2=8 i w Sc2w1=8","Sw3=10 Sc2=5 i _ Si3=6","c Sc1=3 i Si1=3 Sw1=4","Gi1 i i Si1=3 c",". c Sc1=4 i .","Gc1 Sw1=4 c w i",". Si2+w=4 Si2=4 Ki1=5 w","c c c i .","i _ . i w","Sw1=4 Si1=3 c Si1+c=3 .","i w i Sc1=3 w",". c w i i","Sc1=3 c i i Si1=3","Sw1=4 Kw1=6 Si1=3 i w",". _ c w ."],"counts":false,"help":false,"arrows":0,"kinds":[0,1,2],"say":["A coin is the merit a shrine earns. Blue ones keep what you bring. Gold ones leave a gift for the shrines below."],"summit":"The summit. Only the walk home will tell.","home":"You count again from nothing.","won":"That’s three mountains of 200. The rest are in the game, with a new one every day.","go":"Climb mountain 11"}
+]}</script>
+<!-- the snow: votive-mountain/game/snow.gdshader, for WebGL -->
+<script type="x-shader" id="vertex">
+attribute vec2 place;
+void main() { gl_Position = vec4(place, 0.0, 1.0); }
+</script>
+<script type="x-shader" id="fragment">
+precision highp float;
+uniform sampler2D snow;
+uniform vec2 size;
+uniform float scale, view, high, dusk, clock;
+float grain(vec2 at) { at = mod(floor(at), 512.0); return fract(sin(dot(at, vec2(12.9898, 78.233))) * 43758.5453); }
+void main() {
+  vec2 uv = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size;
+  vec2 p = uv * size / scale + vec2(12.0, view);
+  vec3 near = texture2D(snow, p / 560.0).rgb, far = texture2D(snow, p / 1370.0 + vec2(0.37, 0.21)).rgb;
+  float shade = clamp(near.r * 0.42 + far.r * 0.62 - 0.06 + (grain(p * 0.914) - 0.5) * 0.025, 0.0, 1.0);
+  float s = smoothstep(0.12, 0.84, shade);
+  vec3 day = mix(mix(vec3(0.55, 0.72, 0.95), vec3(0.44, 0.62, 0.92), high), mix(vec3(0.85, 0.92, 1.0), vec3(0.78, 0.88, 1.0), high), s);
+  vec3 night = mix(vec3(0.13, 0.13, 0.36), vec3(0.33, 0.32, 0.64), s);
+  vec3 c = mix(day, night, dusk);
+  float twinkle = 0.5 + 0.5 * sin(clock * 2.2 + p.x * 0.31 + p.y * 0.17);
+  c += near.b * s * twinkle * mix(0.55, 0.45, dusk);
+  vec2 v = uv - 0.5;
+  c *= 1.0 - dot(v, v) * mix(0.22, 0.55, dusk);
+  gl_FragColor = vec4(c, 1.0);
+}
+</script>
+<script src="mountain.js"></script>
 </body>
 </html>
